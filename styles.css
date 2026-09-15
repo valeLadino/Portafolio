@@ -95,6 +95,11 @@ body::before {
 
 }
 
+/* HAMBURGER (HIDDEN ON DESKTOP) */
+.hamburger {
+  display: none;
+}
+
 /* NAV LINKS */
 .navbar nav {
   display: flex;
@@ -619,6 +624,7 @@ body::before {
   object-fit: contain;
   display: block;
   margin: 30px auto 0;
+  margin-bottom: 0;
 }
 .footer-divider{
   width: min(900px, 80%);
@@ -948,4 +954,241 @@ body::before {
   text-shadow:
     0 0 5px #21d1f9,
     0 0 3px #21d1f9;
+}
+
+/* ========================= */
+/* 📱 MOBILE */
+/* ========================= */
+
+@media (max-width: 600px) {
+
+  /* HAMBURGER */
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    z-index: 101;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--primary);
+    border-radius: 2px;
+    transition: 0.3s;
+  }
+
+  .hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .hamburger.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+
+  /* NAVBAR */
+  .navbar {
+    padding: 12px 5%;
+  }
+
+  .logo {
+    font-size: 1.1rem;
+  }
+
+  .navbar nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 55%;
+    height: 100vh;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 80px 0 30px;
+    background: rgba(5, 8, 22, 0.97);
+    backdrop-filter: blur(20px);
+    border-left: 1px solid rgba(33, 209, 249, 0.2);
+    box-shadow: -5px 0 30px rgba(33, 209, 249, 0.1);
+    transition: right 0.3s ease;
+    z-index: 100;
+  }
+
+  .navbar nav.open {
+    right: 0;
+  }
+
+  .navbar nav a {
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    padding: 15px 30px;
+    border-bottom: 1px solid rgba(33, 209, 249, 0.1);
+    text-align: left;
+  }
+
+  .navbar nav a:hover {
+    background: rgba(33, 209, 249, 0.08);
+  }
+
+  #lang-btn {
+    padding: 8px 16px;
+    font-size: 0.8rem;
+    margin: 15px 30px 5px;
+    align-self: flex-start;
+  }
+
+  /* HERO */
+  .hero {
+    height: 50vh;
+  }
+
+  .hero-video {
+    height: 50vh;
+  }
+
+  /* SECCIONES */
+  .section {
+    padding: 80px 6%;
+  }
+
+  .section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+  }
+
+  /* ABOUT */
+  #about {
+    padding-top: 60px;
+  }
+
+  #about > h2 {
+    font-size: 2.2rem;
+    margin-bottom: 60px;
+  }
+
+  .about {
+    gap: 20px;
+  }
+
+  .video-wrapper {
+    margin-top: 30px;
+  }
+
+  .video-mascot {
+    width: 100px;
+    height: 100px;
+    top: -95px;
+  }
+
+  .about-grid {
+    margin-top: 40px;
+    gap: 30px;
+  }
+
+  .about-grid h3 {
+    font-size: 1.2rem;
+  }
+
+  /* HIGHLIGHT / PROYECTOS DESTACADOS */
+  .highlight-box {
+    width: 95%;
+    padding: 40px 20px;
+  }
+
+  .highlight-content h2 {
+    font-size: 1.8rem;
+  }
+
+  .control {
+    right: -20px;
+    top: -50px;
+    width: 190px;
+    filter: drop-shadow(0 0 8px rgba(33, 209, 249, 0.4));
+  }
+
+  /* CAROUSEL */
+  .projects .card {
+    flex: 0 0 280px;
+  }
+
+  .projects .card img {
+    height: 200px;
+  }
+
+  .projects-track {
+    gap: 20px;
+    padding: 10px;
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    gap: 30px;
+  }
+
+  .contact-card {
+    width: 180px;
+    padding: 20px;
+  }
+
+  .contact-card img {
+    width: 70px;
+  }
+
+  /* FOOTER */
+  .contact-section {
+    padding-bottom: 0;
+  }
+
+  .footer-mascot {
+    width: 120px;
+    height: 120px;
+  }
+
+  /* GALLERY HERO (projects.html) */
+  .gallery-hero {
+    padding: 120px 15px 50px;
+  }
+
+  .gallery-hero h1 {
+    font-size: 2.5rem;
+  }
+
+  /* FILTERS */
+  .filters {
+    padding: 15px 10px;
+    gap: 8px;
+  }
+
+  .filter-btn {
+    font-size: 0.8rem;
+    padding: 8px 14px;
+  }
+
+  /* PROJECT CARDS */
+  .project-card {
+    flex: 0 1 100%;
+    max-width: 100%;
+  }
+
+  .project-card img {
+    height: 250px;
+  }
+
+  .project-card video {
+    height: 250px;
+  }
+
+  .gallery-grid {
+    width: 92%;
+    gap: 20px;
+  }
 }

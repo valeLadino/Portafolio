@@ -2,6 +2,21 @@ let lang = localStorage.getItem("lang") || "es";
 
 applyLang();
 
+const hamburger = document.getElementById("hamburger-btn");
+const navMenu = document.querySelector(".navbar nav");
+
+hamburger.addEventListener("click", () => {
+  hamburger.classList.toggle("active");
+  navMenu.classList.toggle("open");
+});
+
+navMenu.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    hamburger.classList.remove("active");
+    navMenu.classList.remove("open");
+  });
+});
+
 document.getElementById("lang-btn").addEventListener("click", (e) => {
   e.preventDefault();
   lang = lang === "es" ? "en" : "es";
@@ -86,6 +101,25 @@ slider.addEventListener("mousemove", (e) => {
   if (loopWidth > 0) offset = ((offset % loopWidth) + loopWidth) % loopWidth;
   track.style.transform = `translateX(${-offset}px)`;
 });
+
+slider.addEventListener("touchstart", (e) => {
+  autoScrollPaused = true;
+  isDown = true;
+  startX = e.touches[0].pageX;
+  dragStartOffset = offset;
+}, { passive: true });
+
+slider.addEventListener("touchend", () => {
+  isDown = false;
+  autoScrollPaused = false;
+});
+
+slider.addEventListener("touchmove", (e) => {
+  if (!isDown) return;
+  offset = dragStartOffset - (e.touches[0].pageX - startX) * 2;
+  if (loopWidth > 0) offset = ((offset % loopWidth) + loopWidth) % loopWidth;
+  track.style.transform = `translateX(${-offset}px)`;
+}, { passive: true });
 
 function autoScroll() {
   if (!autoScrollPaused && loopWidth > 0) {

@@ -6,6 +6,21 @@ let lang = localStorage.getItem("lang") || "es";
 
 applyLang();
 
+const hamburger = document.getElementById("hamburger-btn");
+const navMenu = document.querySelector(".navbar nav");
+
+hamburger.addEventListener("click", () => {
+  hamburger.classList.toggle("active");
+  navMenu.classList.toggle("open");
+});
+
+navMenu.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    hamburger.classList.remove("active");
+    navMenu.classList.remove("open");
+  });
+});
+
 document.getElementById("lang-btn").addEventListener("click", (e) => {
 
   e.preventDefault();
