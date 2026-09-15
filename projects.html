@@ -7,7 +7,9 @@
 <title>Proyectos | Valentina Ladino</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=12">
+<link rel="preload" as="image" href="img/linkedin.png">
+<link rel="preload" as="image" href="img/upwork.png">
 </head>
 
 <body>
@@ -110,8 +112,34 @@
 
 <section id="gallery" class="gallery-grid">
 
+  <div class="project-card" data-category="vfx">
+    <a
+      href="https://www.broskibattle.io/"
+      target="_blank"
+      rel="noopener noreferrer">
+
+      <img src="img/broskibattle.webp" class="contain">
+
+      <div class="project-overlay">
+
+        <h3
+          data-es="Broski Battle"
+          data-en="Broski Battle">
+          Broski Battle
+        </h3>
+
+        <p
+          data-es="Fui parte del equipo de Broski Battle IO, un videojuego desarrollado en Unity WebGL. Contribuí con todos los efectos visuales."
+          data-en="I was part of the Broski Battle IO team, a game built in Unity WebGL. I contributed all the visual effects.">
+          Fui parte del equipo de Broski Battle IO, un videojuego desarrollado en Unity WebGL. Contribuí con todos los efectos visuales.
+        </p>
+
+      </div>
+    </a>
+  </div>
+
   <div class="project-card" data-category="3d">
-    
+
     <a
       href="https://sketchfab.com/3d-models/ahsoka-tano-92ed2109f51745ee9242799a5a5f54bd"
       target="_blank"
@@ -137,6 +165,27 @@
 
       </div>
     </a>
+  </div>
+
+  <div class="project-card" data-category="3d">
+
+    <img src="img/Fire_Extinguishers_Final.png" class="zoomable">
+
+    <div class="project-overlay">
+
+      <h3
+        data-es="Extintores"
+        data-en="Fire Extinguishers">
+        Extintores
+      </h3>
+
+      <p
+        data-es="Modelo low poly realista para un simulador, fue modelado y texturizado."
+        data-en="Realistic low poly model for a simulator, modeled and textured.">
+        Modelo low poly realista para un simulador, fue modelado y texturizado.
+      </p>
+
+    </div>
   </div>
 
   <!-- VFX -->
@@ -671,20 +720,12 @@
 
     <a href="https://www.linkedin.com/in/valentina-ladino-camargo-062311257" target="_blank" class="contact-card">
       <img src="img/linkedin.png" alt="LinkedIn">
-      <span
-        data-es="LinkedIn"
-        data-en="LinkedIn">
-        LinkedIn
-      </span>
+      <span>LinkedIn</span>
     </a>
 
     <a href="https://www.upwork.com/freelancers/~012206421fbc938752" target="_blank" class="contact-card">
       <img src="img/upwork.png" alt="Upwork">
-      <span
-        data-es="Upwork"
-        data-en="Upwork">
-        Upwork
-      </span>
+      <span>Upwork</span>
     </a>
 
   </div>
@@ -695,6 +736,7 @@
 
 <div class="footer-divider"></div>
 
+<img src="img/Vale_profile.png" alt="Valentina Ladino" class="footer-mascot">
 </section>
 
 <div id="lightbox">
@@ -705,7 +747,7 @@
 
 </div>
 
-<script src="projects.js"></script>
+<script src="projects.js?v=4"></script>
 
 </body>
 

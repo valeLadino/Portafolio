@@ -6,20 +6,17 @@
   <title>Valentina Ladino</title>
 
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="preload" as="image" href="img/linkedin.png">
+  <link rel="preload" as="image" href="img/upwork.png">
 </head>
 
 <body>
 
 <!-- NAV -->
 <header class="navbar">
-  <div class="logo"
-     id="home-btn"
-     data-es="Inicio"
-     data-en="Home">
-
-     Inicio
-
+  <div class="logo" id="home-btn" data-es="Inicio" data-en="Home">
+    Inicio
   </div>
   <nav>
     <a href="#" id="lang-btn">ES/EN</a>
@@ -43,12 +40,15 @@
   <h2 data-es="Sobre mi" data-en="About me">Sobre mi</h2>
 
   <div class="about">
-    <iframe src="https://www.youtube.com/embed/-8_FmTux9W4" allowfullscreen></iframe>
+    <div class="video-wrapper">
+      <iframe src="https://www.youtube.com/embed/-8_FmTux9W4" allowfullscreen></iframe>
+      <img src="img/LupitaPA_03.png" alt="Valentina Ladino" class="video-mascot">
+    </div>
 
-    <p 
-    data-es="¡Hola! Soy Valentina Ladino, ingeniera multimedia con una gran pasión por la creación visual y el diseño interactivo. Te invito a explorar mi portafolio, donde he reunido una selección de mis trabajos más representativos."
-    data-en="Hi! I'm Valentina Ladino, a multimedia engineer passionate about visual creation and interactive design. I invite you to explore my portfolio, where I showcase a selection of my work.">
-    ¡Hola! Soy Valentina Ladino, ingeniera multimedia con una gran pasión por la creación visual y el diseño interactivo.
+    <p
+    data-es="¡Hola! Soy Valentina Ladino, ingeniera multimedia con una gran pasión por la creación visual y los videojuegos. Te invito a explorar mi portafolio, donde he reunido una selección de mis trabajos más representativos."
+    data-en="Hi! I'm Valentina Ladino, a multimedia engineer with a great passion for visual creation and video games. I invite you to explore my portfolio, where I've gathered a selection of my most representative work.">
+    ¡Hola! Soy Valentina Ladino, ingeniera multimedia con una gran pasión por la creación visual y los videojuegos.
     Te invito a explorar mi portafolio, donde he reunido una selección de mis trabajos más representativos.
     </p>
   </div>
@@ -59,8 +59,8 @@
       <h3 data-es="¿Cuáles son mis fortalezas?" data-en="What are my strengths?">
         ¿Cuáles son mis fortalezas?
       </h3>
-      <p data-es="A lo largo de mi carrera como ingeniera Multimedia, he tenido el privilegio de trabajar en proyectos desafiantes y apasionantes que han ampliado mi experiencia y habilidades. Cada oportunidad ha sido una ventana para demostrar mi pensamiento creativo y mi capacidad para colaborar eficazmente en equipos multidisciplinarios."
-         data-en="Throughout my career as a multimedia engineer, I have worked on challenging projects that expanded my skills and creativity.">
+      <p data-es="Como ingeniera Multimedia, he tenido el privilegio de trabajar en proyectos desafiantes y apasionantes que han ampliado mi experiencia y habilidades. Cada oportunidad ha sido una ventana para demostrar mi pensamiento creativo y mi capacidad para colaborar eficazmente en equipos multidisciplinarios."
+         data-en="As a Multimedia engineer, I've had the privilege of working on challenging and exciting projects that have expanded my experience and skills. Every opportunity has been a window to showcase my creative thinking and my ability to collaborate effectively in multidisciplinary teams.">
       </p>
     </div>
 
@@ -68,8 +68,8 @@
       <h3 data-es="¿Cuáles son mis aliados?" data-en="Who are my partners?">
         ¿Cuáles son mis aliados?
       </h3>
-      <p data-es="A lo largo de mi carrera, he tenido el privilegio de colaborar con diversas empresas creadoras de videojuegos, como Life Is The Game y Quest Fox Studio. Con ellos, he participado en numerosos proyectos a través de plataformas como Upwork."
-         data-en="I have collaborated with game development companies such as Life Is The Game and Quest Fox Studio.">
+      <p data-es="A lo largo de mi carrera, he tenido el privilegio de colaborar con diversas empresas creadoras de videojuegos, como Life Is The Game y Broski Battle Studio. Con ellos, he trabajado en numerosos proyectos."
+         data-en="Throughout my career, I've had the privilege of collaborating with various video game companies, such as Life Is The Game and Broski Battle Studio. With them, I've worked on numerous projects.">
       </p>
     </div>
 
@@ -185,20 +185,12 @@
 
     <a href="https://www.linkedin.com/in/valentina-ladino-camargo-062311257" target="_blank" class="contact-card">
       <img src="img/linkedin.png" alt="LinkedIn">
-      <span
-        data-es="LinkedIn"
-        data-en="LinkedIn">
-        LinkedIn
-      </span>
+      <span>LinkedIn</span>
     </a>
 
     <a href="https://www.upwork.com/freelancers/~012206421fbc938752" target="_blank" class="contact-card">
       <img src="img/upwork.png" alt="Upwork">
-      <span
-        data-es="Upwork"
-        data-en="Upwork">
-        Upwork
-      </span>
+      <span>Upwork</span>
     </a>
 
   </div>
@@ -209,9 +201,10 @@
 
 <div class="footer-divider"></div>
 
+<img src="img/Vale_profile.png" alt="Valentina Ladino" class="footer-mascot">
 </section>
 
-<script src="script.js"></script>
+<script src="script.js?v=9"></script>
 
 </body>
 </html>

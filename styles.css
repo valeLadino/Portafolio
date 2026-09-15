@@ -133,6 +133,17 @@ body::before {
   width: 100%;
 }
 
+/* 🌐 ANIMACIÓN IDIOMA */
+[data-es] {
+  transition: opacity 0.3s ease, transform 0.3s ease, filter 0.3s ease;
+}
+
+.lang-fade {
+  opacity: 0 !important;
+  transform: translateY(-8px) !important;
+  filter: blur(2px) !important;
+}
+
 /* 🌐 BOTÓN IDIOMA */
 #lang-btn {
   border: 1px solid var(--primary);
@@ -258,6 +269,11 @@ body::before {
   margin-bottom: 40px;
 }
 
+#about > h2 {
+  font-size: 3.2rem;
+  margin-bottom: 110px;
+}
+
 /* ABOUT */
 .about {
   display: flex;
@@ -266,10 +282,31 @@ body::before {
   align-items: center;
 }
 
+.video-wrapper {
+  position: relative;
+  flex: 1 1 45%;
+  min-width: 0;
+  margin-top: 60px;
+}
+
+.about p {
+  flex: 1 1 40%;
+}
+
+.video-mascot {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  position: absolute;
+  top: -150px;
+  left: 0;
+  z-index: 1;
+  image-rendering: pixelated;
+}
+
 /* 🎬 VIDEO MÁS GRANDE Y RESPONSIVE */
 .about iframe {
-  width: 700px;        /* 👈 más grande */
-  max-width: 100%;     /* 👈 no se rompe en móvil */
+  width: 100%;
   aspect-ratio: 16 / 9; /* 👈 mantiene proporción */
   height: auto;
   border-radius: 12px;
@@ -421,10 +458,8 @@ body::before {
 /* ========================= */
 
 .projects {
-  overflow-x: auto;
-  overflow-y: visible;
-
-  scrollbar-width: none;
+  display: block;
+  overflow: hidden;
 
   cursor: grab;
 
@@ -479,6 +514,7 @@ body::before {
 
 .contact-section {
   text-align: center;
+  padding-bottom: 0;
 }
 
 .contact-divider {
@@ -571,12 +607,18 @@ body::before {
 
 .footer {
   margin-top: 80px;
-
+  text-align: center;
   color: rgba(255,255,255,.5);
-
   font-size: .9rem;
-
   letter-spacing: 1px;
+}
+
+.footer-mascot {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  display: block;
+  margin: 30px auto 0;
 }
 .footer-divider{
   width: min(900px, 80%);
@@ -707,6 +749,11 @@ body::before {
   transition:.4s;
 }
 
+.project-card img.contain{
+  object-fit:contain;
+  background:#0a0a1a;
+}
+
 .project-overlay{
 
   position:absolute;
@@ -819,17 +866,13 @@ body::before {
   width:100%;
 
   transition:
-    opacity .45s ease,
-    transform .45s ease,
-    flex-basis .45s ease,
-    max-width .45s ease,
-    width .45s ease,
-    margin .45s ease;
+    opacity .4s ease,
+    transform .4s ease;
 }
 
 .project-card.hide{
   opacity:0;
-  transform:scale(.9);
+  transform:scale(.92) translateY(15px);
 }
 
 

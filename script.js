@@ -6,7 +6,14 @@ document.getElementById("lang-btn").addEventListener("click", (e) => {
   e.preventDefault();
   lang = lang === "es" ? "en" : "es";
   localStorage.setItem("lang", lang);
-  applyLang();
+
+  const elements = document.querySelectorAll("[data-es]");
+  elements.forEach(el => el.classList.add("lang-fade"));
+
+  setTimeout(() => {
+    applyLang();
+    elements.forEach(el => el.classList.remove("lang-fade"));
+  }, 300);
 });
 
 function applyLang() {
@@ -38,35 +45,29 @@ document.addEventListener("mousemove", (e) => {
 const slider = document.querySelector(".projects");
 const track = document.querySelector(".projects-track");
 
-/* duplicamos automáticamente */
-track.innerHTML += track.innerHTML;
+const originalCards = Array.from(track.children);
+for (let i = 0; i < 2; i++) {
+  originalCards.forEach(card => track.appendChild(card.cloneNode(true)));
+}
 
-const loopWidth = track.scrollWidth / 2;
-
-/* iniciar aproximadamente centrado */
-window.addEventListener("load", () => {
-  slider.scrollLeft = loopWidth / 2;
-});
-
+let loopWidth = 0;
+let offset = 0;
 let autoScrollSpeed = 0.5;
 let autoScrollPaused = false;
-
 let isDown = false;
 let startX;
-let scrollLeft;
+let dragStartOffset;
 
-/* ========================= */
-/* 🎮 DRAG */
-/* ========================= */
+window.addEventListener("load", () => {
+  const count = originalCards.length;
+  loopWidth = track.children[count].offsetLeft - track.children[0].offsetLeft;
+});
 
 slider.addEventListener("mousedown", (e) => {
-
   autoScrollPaused = true;
-
   isDown = true;
-  startX = e.pageX - slider.offsetLeft;
-  scrollLeft = slider.scrollLeft;
-
+  startX = e.pageX;
+  dragStartOffset = offset;
 });
 
 slider.addEventListener("mouseleave", () => {
@@ -74,47 +75,25 @@ slider.addEventListener("mouseleave", () => {
 });
 
 slider.addEventListener("mouseup", () => {
-
   isDown = false;
   autoScrollPaused = false;
-
 });
 
 slider.addEventListener("mousemove", (e) => {
-
   if (!isDown) return;
-
   e.preventDefault();
-
-  const x = e.pageX - slider.offsetLeft;
-  const walk = (x - startX) * 2;
-
-  slider.scrollLeft = scrollLeft - walk;
-
+  offset = dragStartOffset - (e.pageX - startX) * 2;
+  if (loopWidth > 0) offset = ((offset % loopWidth) + loopWidth) % loopWidth;
+  track.style.transform = `translateX(${-offset}px)`;
 });
 
-/* ========================= */
-/* 🎬 AUTO SCROLL */
-/* ========================= */
-
 function autoScroll() {
-
-  if (!autoScrollPaused) {
-
-    slider.scrollLeft += autoScrollSpeed;
-
-    if (slider.scrollLeft >= loopWidth) {
-      slider.scrollLeft -= loopWidth;
-    }
-
-    if (slider.scrollLeft <= 0) {
-      slider.scrollLeft += loopWidth;
-    }
-
+  if (!autoScrollPaused && loopWidth > 0) {
+    offset += autoScrollSpeed;
+    if (offset >= loopWidth) offset -= loopWidth;
+    track.style.transform = `translateX(${-offset}px)`;
   }
-
   requestAnimationFrame(autoScroll);
-
 }
 
 autoScroll();
@@ -123,13 +102,12 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
   anchor.addEventListener("click", function(e) {
 
+    const href = this.getAttribute("href");
+    if (!href || href === "#") return;
+
     e.preventDefault();
 
-    const target =
-      document.querySelector(
-        this.getAttribute("href")
-      );
-
+    const target = document.querySelector(href);
     if(!target) return;
 
     target.scrollIntoView({

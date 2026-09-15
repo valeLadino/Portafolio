@@ -14,7 +14,13 @@ document.getElementById("lang-btn").addEventListener("click", (e) => {
 
   localStorage.setItem("lang", lang);
 
-  applyLang();
+  const elements = document.querySelectorAll("[data-es]");
+  elements.forEach(el => el.classList.add("lang-fade"));
+
+  setTimeout(() => {
+    applyLang();
+    elements.forEach(el => el.classList.remove("lang-fade"));
+  }, 300);
 
 });
 
@@ -39,45 +45,51 @@ function applyLang() {
 const filters = document.querySelectorAll(".filter-btn");
 const projects = document.querySelectorAll(".project-card");
 
+let filterTimer = null;
+
 filters.forEach(button => {
 
   button.addEventListener("click", () => {
 
-    filters.forEach(btn =>
-      btn.classList.remove("active")
-    );
-
+    filters.forEach(btn => btn.classList.remove("active"));
     button.classList.add("active");
 
     const filter = button.dataset.filter;
 
+    if (filterTimer) clearTimeout(filterTimer);
+
     projects.forEach(project => {
+      project.style.transitionDelay = "0ms";
+      project.classList.add("hide");
+    });
 
-    const shouldShow =
-      filter === "all" ||
-      project.dataset.category === filter;
+    filterTimer = setTimeout(() => {
+      let visibleIndex = 0;
 
-    if (shouldShow) {
+      projects.forEach(project => {
+        const shouldShow =
+          filter === "all" ||
+          project.dataset.category === filter;
 
-      project.style.display = "block";
-
-      requestAnimationFrame(() => {
-        project.classList.remove("hide");
+        if (shouldShow) {
+          project.style.display = "block";
+          project.style.transitionDelay = `${visibleIndex * 60}ms`;
+          visibleIndex++;
+        } else {
+          project.style.display = "none";
+        }
       });
 
-    } else {
-
-      project.classList.add("hide");
-
-      setTimeout(() => {
-
-        project.style.display = "none";
-
-      }, 350);
-
-    }
-
-  });
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          projects.forEach(project => {
+            if (project.style.display !== "none") {
+              project.classList.remove("hide");
+            }
+          });
+        });
+      });
+    }, 350);
 
   });
 
@@ -87,13 +99,12 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
   anchor.addEventListener("click", function(e) {
 
+    const href = this.getAttribute("href");
+    if (!href || href === "#") return;
+
     e.preventDefault();
 
-    const target =
-      document.querySelector(
-        this.getAttribute("href")
-      );
-
+    const target = document.querySelector(href);
     if(!target) return;
 
     target.scrollIntoView({
